@@ -5,8 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff, ArrowRight, ShoppingBag } from "lucide-react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,20 +22,24 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+      const result = await authClient.signIn.email({
+        email,
+        password,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Login failed");
+      if (result.error) {
+        throw new Error(result.error.message || "Login failed");
       }
 
-      localStorage.setItem("pixelmart_token", data.token);
-      localStorage.setItem("pixelmart_user", JSON.stringify(data.user));
+      const sessionResult = await authClient.getSession();
+
+      if (sessionResult.error || !sessionResult.data?.user) {
+        throw new Error("Unable to retrieve your session. Please try again.");
+      }
+
+      const user = sessionResult.data.user as typeof sessionResult.data.user & {
+        role?: string;
+      };
 
       const dashboardRoutes: Record<string, string> = {
         admin: "/dashboard/admin",
@@ -44,7 +47,8 @@ export default function LoginPage() {
         seller: "/dashboard/seller",
       };
 
-      router.push(dashboardRoutes[data.user.role] || "/");
+      router.push(dashboardRoutes[user.role || "buyer"] || "/dashboard/buyer");
+      router.refresh();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong"
