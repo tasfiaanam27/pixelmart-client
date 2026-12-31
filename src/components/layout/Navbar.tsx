@@ -18,9 +18,7 @@ export default function Navbar() {
 
   const dashboardPath = `/dashboard/${role}`;
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
+  const closeMenu = () => setIsMenuOpen(false);
 
   const handleLogout = async () => {
     await authClient.signOut();
@@ -36,7 +34,7 @@ export default function Navbar() {
     "block rounded-lg px-4 py-3 text-sm font-medium text-[#806F61] transition-colors hover:bg-[#EFE7DC] hover:text-[#80583F]";
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E8DED2] bg-[#F8F5F0]">
+    <header className="sticky top-0 z-50 w-full border-b border-[#E8DED2] bg-[#F8F5F0]/95 backdrop-blur-md">
       <nav className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-6 md:px-12">
 
         {/* Logo */}
@@ -54,17 +52,17 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Main Navigation */}
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 md:flex">
           <Link href="/" className={navLinkClass}>
             Home
           </Link>
 
-          <Link href="/products" className={navLinkClass}>
+          <Link href="/explore" className={navLinkClass}>
             Explore Products
           </Link>
 
-          <Link href="/become-seller" className={navLinkClass}>
+          <Link href="/become-a-seller" className={navLinkClass}>
             Become a Seller
           </Link>
         </div>
@@ -108,7 +106,7 @@ export default function Navbar() {
           ) : null}
         </div>
 
-        {/* Mobile Right Side: Authentication + Hamburger */}
+        {/* Mobile Authentication + Menu */}
         <div className="flex shrink-0 items-center gap-2 md:hidden">
           {!isPending && !session ? (
             <>
@@ -146,14 +144,11 @@ export default function Navbar() {
             </>
           ) : null}
 
-          {/* Hamburger Button */}
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#38291F] transition-colors hover:bg-[#EFE7DC] sm:h-10 sm:w-10"
-            aria-label={
-              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
           >
@@ -162,34 +157,22 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown */}
       {isMenuOpen && (
         <div
           id="mobile-navigation"
           className="border-t border-[#E8DED2] bg-[#F8F5F0] px-4 pb-5 pt-3 shadow-lg md:hidden sm:px-6"
         >
           <div className="mx-auto flex max-w-[1600px] flex-col gap-1">
-            <Link
-              href="/"
-              onClick={closeMenu}
-              className={mobileLinkClass}
-            >
+            <Link href="/" onClick={closeMenu} className={mobileLinkClass}>
               Home
             </Link>
 
-            <Link
-              href="/products"
-              onClick={closeMenu}
-              className={mobileLinkClass}
-            >
+            <Link href="/explore" onClick={closeMenu} className={mobileLinkClass}>
               Explore Products
             </Link>
 
-            <Link
-              href="/become-seller"
-              onClick={closeMenu}
-              className={mobileLinkClass}
-            >
+            <Link href="/become-a-seller" onClick={closeMenu} className={mobileLinkClass}>
               Become a Seller
             </Link>
           </div>
@@ -198,3 +181,4 @@ export default function Navbar() {
     </header>
   );
 }
+
