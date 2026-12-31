@@ -1,7 +1,6 @@
 import HomepageContent from "@/components/homepage/HomepageContent";
 import type { HomepageData } from "@/types/homepage";
 
-// Allow this homepage to wait for its dynamic API data.
 export const instant = false;
 
 const API_URL =
@@ -18,6 +17,7 @@ async function getHomepageData(): Promise<HomepageData> {
   try {
     const response = await fetch(`${API_URL}/api/home`, {
       cache: "no-store",
+      signal: AbortSignal.timeout(15000),
     });
 
     if (!response.ok) {
@@ -44,3 +44,4 @@ export default async function Home() {
 
   return <HomepageContent data={data} />;
 }
+

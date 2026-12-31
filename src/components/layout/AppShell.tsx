@@ -1,10 +1,12 @@
+
 "use client";
 
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export default function AppShell({
+function AppShellContent({
   children,
 }: {
   children: React.ReactNode;
@@ -25,5 +27,17 @@ export default function AppShell({
       <main className="flex flex-1 flex-col">{children}</main>
       <Footer />
     </div>
+  );
+}
+
+export default function AppShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[#F8F5F0]" />}>
+      <AppShellContent>{children}</AppShellContent>
+    </Suspense>
   );
 }
