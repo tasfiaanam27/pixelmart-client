@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -69,31 +70,7 @@ export default function Home() {
     <main className="flex-1 overflow-hidden bg-[#F8F5F0] text-[#38291F]">
       {/* Navbar */}
       <header className="sticky top-0 z-50 border-b border-[#E5DACE] bg-[#F8F5F0]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#80583F] text-white">
-              <Layers3 size={22} />
-            </span>
-            <span className="font-[family-name:var(--font-manrope)] text-[23px] font-extrabold tracking-tight">
-              Pixel<span className="text-[#A4775A]">Mart</span>
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-9 md:flex">
-            <Link href="/" className="text-sm font-semibold text-[#80583F]">Home</Link>
-            <Link href="/explore" className="text-sm font-medium text-[#806F61] transition hover:text-[#38291F]">Explore Products</Link>
-            <Link href="/become-a-seller" className="text-sm font-medium text-[#806F61] transition hover:text-[#38291F]">Become a Seller</Link>
-          </nav>
-
-          <div className="hidden items-center gap-3 md:flex">
-            <Link href="/login" className="rounded-full px-5 py-2.5 text-sm font-semibold transition hover:bg-[#EFE7DC]">Login</Link>
-            <Link href="/register" className="rounded-full bg-[#80583F] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#68452F]">Get Started</Link>
-          </div>
-
-          <button type="button" aria-label="Open navigation menu" className="rounded-lg p-2 text-[#38291F] hover:bg-[#EFE7DC] md:hidden">
-            <Menu size={24} />
-          </button>
-        </div>
+        <Navbar />
       </header>
 
       {/* Hero */}
