@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PixelMart — Digital Products Marketplace
+
+**Create. Discover. Inspire.**
+
+PixelMart is a digital marketplace where users can discover, purchase, and sell creative digital products. The platform provides dedicated experiences for buyers, sellers, and administrators, with product management, secure authentication, order processing, and AI-powered product recommendations.
+
+## Live Application
+
+- **Frontend:** https://pixelmart-client-ruby.vercel.app/
+- **Backend API:** https://pixelmart-server-60zu.onrender.com
+
+## Features
+
+### Buyer
+- Browse and explore digital products.
+- Search and discover products.
+- View detailed product information.
+- Purchase digital products securely.
+- Manage orders and profile information.
+- Submit product reviews.
+- Receive AI-powered product recommendations through a conversational assistant.
+
+### Seller
+- Apply to become a seller.
+- Manage seller profiles.
+- Create, update, and manage product listings.
+- Upload product images and digital assets.
+- Monitor sales and seller dashboard information.
+- Manage customer reviews and product performance.
+
+### Administrator
+- Manage users and seller accounts.
+- Review and manage product listings.
+- Monitor orders and payments.
+- Manage customer reviews.
+- Access administrative dashboard information.
+
+### AI Product Assistant
+- Ask product-related questions using natural language.
+- Receive recommendations based on marketplace products.
+- Explore recommended products with images, prices, and product links.
+- Interact through a conversational chat interface.
+
+## Technology Stack
+
+**Frontend**
+- Next.js 16 (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- Better Auth
+- Stripe integration
+
+## Project Structure
+
+```text
+pixelmart-client/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── (application pages and routes)
+│   │   └── layout.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   └── (reusable components)
+│   └── (supporting frontend modules)
+├── package.json
+├── next.config.ts
+└── tsconfig.json
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js
+- npm
+- Access to the PixelMart backend API
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/tasfiaanam27/pixelmart-client.git
+cd pixelmart-client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root and configure the required environment variables.
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+Add any additional authentication or payment configuration required by your local setup. Never commit secret keys.
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Backend Repository
 
-To learn more about Next.js, take a look at the following resources:
+The frontend communicates with the PixelMart Express API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Backend repository: https://github.com/tasfiaanam27/pixelmart-server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+The frontend is deployed using Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Live URL:** https://pixelmart-client-ruby.vercel.app/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
